@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法律文件吐槽机 🔥</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 法律文件吐槽机</h1>
+            <p class="tagline">揭穿那些坑人的霸王条款</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('text')">📝 粘贴文本</button>
+                    <button class="tab" onclick="switchTab('file')">📎 上传文件</button>
+                </div>
+
+                <div id="textInputTab" class="tab-content">
+                    <textarea id="documentInput"
+                        placeholder="在这里粘贴你的法律文件（用户协议、合同、隐私政策等）...&#10;&#10;💡 提示：可以试试粘贴微信、淘宝、抖音的用户协议！"
+                        rows="10"></textarea>
+                </div>
+
+                <div id="fileInputTab" class="tab-content hidden">
+                    <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📎</div>
+                        <p class="upload-text">点击上传文件</p>
+                        <p class="upload-hint">支持 .txt, .pdf, .doc, .docx 格式</p>
+                        <input type="file" id="fileInput" accept=".txt,.pdf,.doc,.docx" style="display: none;"
+                            onchange="handleFileUpload(event)">
+                    </div>
+                    <div id="fileInfo" class="file-info hidden"></div>
+                </div>
+
+                <div class="settings-row">
+                    <div class="setting-group">
+                        <label>🎭 吐槽风格</label>
+                        <select id="roastStyle" class="style-select">
+                            <option value="mild">温和模式 - 委婉指出问题</option>
+                            <option value="sharp" selected>犀利模式 - 直言不讳</option>
+                            <option value="professional">专业模式 - 法律术语分析</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="api-section">
+                    <div class="api-row">
+                        <select id="apiProvider" class="api-select">
+                            <option value="gemini">Google Gemini (免费推荐)</option>
+                            <option value="groq">Groq (超快免费)</option>
+                            <option value="openai">OpenAI (需付费)</option>
+                        </select>
+                        <input type="password" id="apiKey" placeholder="输入 API 密钥" />
+                    </div>
+                    <p class="help-text" id="helpText">
+                        💡 免费获取密钥：<a href="https://aistudio.google.com/app/apikey" target="_blank">Google Gemini API</a>
+                        (完全免费，无需信用卡)
+                    </p>
+                    <button class="btn-primary" onclick="roastDocument()">🔥 开始吐槽</button>
+                </div>
+            </div>
+
+            <div id="loadingSection" class="loading hidden">
+                <div class="spinner"></div>
+                <p>AI律师正在仔细阅读这份文件... 🤓</p>
+            </div>
+
+            <div id="resultsSection" class="results hidden">
+                <div class="grade-card">
+                    <div class="grade-label">公平性评分</div>
+                    <div class="grade-display" id="gradeDisplay">A</div>
+                    <div class="grade-subtitle" id="gradeSubtitle">相当公平</div>
+                </div>
+
+                <div class="summary-section">
+                    <h2>📋 文件概要</h2>
+                    <div id="summaryContent" class="summary-content"></div>
+                </div>
+
+                <div class="roast-section">
+                    <h2>🔥 吐槽时间</h2>
+                    <div id="roastContent" class="roast-content"></div>
+                </div>
+
+                <div class="clauses-section">
+                    <h2>📑 重点条款分析</h2>
+                    <div id="clausesContent" class="clauses-content"></div>
+                </div>
+
+                <div class="flags-section">
+                    <h2>🚩 红旗警告</h2>
+                    <div id="flagsContent" class="flags-content"></div>
+                </div>
+
+                <div class="verdict-section">
+                    <h2>⚖️ 最终判决</h2>
+                    <div id="verdictContent" class="verdict-content"></div>
+                </div>
+
+                <button class="btn-secondary" onclick="resetApp()">吐槽另一份文件</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>⚠️ 本工具仅供娱乐和教育目的，不构成法律建议。如有法律问题，请咨询专业律师。</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
